@@ -1,0 +1,6 @@
+{
+  "version": "0.8.4",
+  "publishedAt": "2026-12-05T04:37:41Z",
+  "url": "https://github.com/QFlareBot/QFlareBot/releases/tag/v0.8.4",
+  "summary": "QFlareBot 0.8.4 为管理面板登录增加限流，并修复 Wrangler 入口选择。\n\n- 默认种子配置按 Worker 和来源 IP 限制面板登录尝试，窗口为 60 秒，最多 10 次。超过额度返回 HTTP 429，已知窗口长度时附带 Retry-After。登录在读取机器人凭证和设置快照前完成。\n- 修复 pnpm dev 和 pnpm deploy 指定入口脚本、命名环境或环境文件时，登录限流窗口可能与实际 Wrangler 配置不一致的问题。部署继续使用源配置，Wrangler 可以正常回填资源 ID。\n- 自部署生成的 Wrangler 配置和版本上传元数据会同步限流绑定设置。已有自建 Worker 可继续使用原配置；部署带限流绑定的配置后即可启用保护，无需迁移数据。"
+}

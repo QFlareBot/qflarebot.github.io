@@ -1,0 +1,6 @@
+{
+  "version": "0.9.2",
+  "publishedAt": "2026-12-13T06:54:49Z",
+  "url": "https://github.com/QFlareBot/QFlareBot/releases/tag/v0.9.2",
+  "summary": "QFlareBot 0.9.2 新增细粒度 API 令牌、远程调试 CLI 与插件批量暂存合并构建，并集中加固运行时、SDK、构建链路与首次部署向导。\n\n- 细粒度 API 令牌与远程调试工作流：运行时新增基于 D1 的 `qfb_*` 细粒度令牌（SHA-256 哈希存储与 scope 权限矩阵）、增强 `/admin/test-event`（支持角色/管理员覆盖、干跑隔离与 `waitUntil` 捕获）以及 `/admin/debug/cron`、`/admin/tools/:id/call` 端点；`@qqbot/plugin-cli` 新增完整远程管理与干跑调试子命令、本地凭证持久化与多 profile 支持（`login` / `logout` / `profile`）、`status --compact/--plugin` 筛选，并配套管理面板令牌管理卡片、Agent Skill（`qflarebot-debug`）与 API 文档。\n- 插件来源解析与全链路暂存合并构建：由后端直接解析仓库来源（`/tree/<40位SHA>` 直连钉住与 `commits.atom` 分支解析，零浏览器端 `api.github.com` 调用）；管理面板支持多行批量预检、依赖排序、同批重名拦截，仓库安装、市场安装、更新与卸载全链路支持暂存并合并为一次 Workers Builds 构建，撤回至与线上一致时自动收敛账本。\n- 运行时、构建链路与引导向导加固：拆分控制面路由并统一 D1 建表，修复并发初始化、KV 防倒退、公开路由限流与构建账本竞态；合并种子应用投影构建流程、异步化插件依赖安装并按依赖拓扑构建以消除 CI 清 `dist` 竞态；加固首次部署向导的验证、部署并发守卫与多账户切换体验；优化面板轮询、实时日志与焦点管理并清理内置 `help` 插件分页裁剪边界。\n- SDK 与接口边界修复：`button.*` 按钮 builder 未提供非空白 `visitedLabel` 时默认回退为 `label`，避免 QQ 客户端点击后按钮变空白；修复 `sqlScope` 库名限定绕过、外键检查与 JSON 表值函数误报；收紧 cron / SemVer 校验与显式重试语义。\n\n升级沿用现有数据与绑定，同步上游即可生效，无需重跑引导工作流。"
+}

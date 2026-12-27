@@ -1,0 +1,6 @@
+{
+  "version": "0.10.0",
+  "publishedAt": "2026-12-27T18:00:22Z",
+  "url": "https://github.com/QFlareBot/QFlareBot/releases/tag/v0.10.0",
+  "summary": "QFlareBot v0.10.0 新增结构化卡片匹配器，SDK 契约升级至 v8。\n\n- 插件可用 `cards` 按类型、标签、来源和会话场景筛选分享卡片。运行时按清单预筛，只声明卡片规则的插件不会因普通消息而加载。\n- 通过 `session.card` 和 `readCard()` 读取当前消息的顶层卡片。`card.raw` 保留原始 `ark_data`，包括未知字段和完整链接参数。引用或聊天记录中的嵌套卡片不会单独触发。\n- 管理面板展示卡片规则和命中编号，便于区分同一插件中同时命中的多条规则。\n\n现有插件可继续使用。使用 `cards` 或导入 `readCard()` 的插件需声明 `apiVersion: 8` 或更高版本。同步上游即可升级，无需重跑引导工作流。\n\n[卡片匹配器开发指南](https://qflarebot.github.io/plugin-guide#卡片匹配器)"
+}
